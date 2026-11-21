@@ -17,6 +17,10 @@ Checkout con cálculo en servidor + webhook de Mercado Pago.
 - GET /api/checkout/cuotas: cuotas informativas de Mercado Pago (Visa y
   Master) para el resumen; no interviene en el cobro.
 
+- PAGOS_MP_HABILITADOS (default `0`): switch operativo de Mercado Pago online.
+  Con `0` el checkout no arma preferencias de pago: no se puede comprar online
+  hasta que se reactive el flag en el entorno (`1`).
+
 Patrones espejo de admin_api.py: REST a Supabase con service_role, RPC,
 montos en centavos enteros, rate-limit en memoria, errores genéricos.
 No se loguean ni devuelven secretos. /api/crear-preferencia (main.py)
@@ -434,10 +438,22 @@ def _parsear_expira(valor: Any) -> datetime:
     return datetime.now(timezone.utc) + timedelta(minutes=EXPIRA_MINUTOS)
 
 
+def _mp_habilitado() -> bool:
+    """Mercado Pago online: switch operativo (PAGOS_MP_HABILITADOS).
+
+    Desactivado por defecto (`0`): sin preferencias no se generan checkouts,
+    es decir, no se puede comprar online hasta reactivarlo en el entorno.
+    """
+    return os.getenv("PAGOS_MP_HABILITADOS", "0").strip().lower() in ("1", "true", "si", "sí", "yes")
+
+
 def _pref_mp(orden_id: str, lineas: list[dict[str, Any]], envio_cent: int,
              expira: datetime) -> str:
     """Crea la preferencia de Checkout Pro y devuelve el init_point.
     Montos siempre del servidor; nunca del payload del cliente."""
+    if not _mp_habilitado():
+        # Switch operativo desactivado: no se compra online.
+        raise HTTPException(status_code=503, detail="Pagos online desactivados.")
     mp_token = os.getenv("MERCADOPAGO_ACCESS_TOKEN", "")
     if not mp_token:
         raise HTTPException(status_code=503, detail="Pagos no configurados.")
@@ -754,6 +770,11 @@ def crear_checkout(d: CheckoutCrear, request: Request) -> dict[str, Any]:
     _reservar(orden_id, lineas, uid)
 
     # 7. Preferencia MP (sandbox intacto): montos del servidor.
+    if not _mp_habilitado():
+        # Switch operativo desactivado: no se compra online.
+        _liberar(orden_id, lineas, "liberacion")
+        _sb_patch("ordenes", {"id": f"eq.{orden_id}"}, {"estado": "cancelada"})
+        raise HTTPException(status_code=503, detail="Pagos online desactivados.")
     if not os.getenv("MERCADOPAGO_ACCESS_TOKEN", ""):
         _liberar(orden_id, lineas, "liberacion")
         _sb_patch("ordenes", {"id": f"eq.{orden_id}"}, {"estado": "cancelada"})
@@ -1420,6 +1441,9 @@ def reintentar_checkout(orden_id: str, request: Request, token: str = "") -> dic
     total = int(det.get("total_centavos") or 0)
     if total <= 0:
         raise HTTPException(status_code=409, detail="La orden no tiene total válido.")
+    if not _mp_habilitado():
+        # Switch operativo desactivado: no se reintenta la compra online.
+        raise HTTPException(status_code=503, detail="Pagos online desactivados.")
     mp_token = os.getenv("MERCADOPAGO_ACCESS_TOKEN", "")
     if not mp_token:
         raise HTTPException(status_code=503, detail="Pagos no configurados.")

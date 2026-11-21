@@ -115,6 +115,7 @@ def test_total_calculado_en_servidor(monkeypatch):
     monkeypatch.setenv("SUPABASE_URL", "https://test.supabase.co")
     monkeypatch.setenv("SUPABASE_SERVICE_ROLE_KEY", "test")
     monkeypatch.setenv("MERCADOPAGO_ACCESS_TOKEN", "test")
+    monkeypatch.setenv("PAGOS_MP_HABILITADOS", "1")
     monkeypatch.setenv("BACKEND_URL", "https://api.test")
     monkeypatch.setenv("FRONTEND_URL", "https://front.test")
     capturado = {}
@@ -182,6 +183,7 @@ def test_idem_no_duplica_orden(monkeypatch):
         checkout_api, "_pref_mp",
         lambda *a, **k: "https://www.mercadopago.com.ar/checkout/v1/redirect?pref_id=42",
     )
+    monkeypatch.setenv("PAGOS_MP_HABILITADOS", "1")
 
     r = cliente.post("/api/checkout/crear", json={**PAYLOAD, "idem": "ck-prueba-1"})
     assert r.status_code == 201
@@ -422,6 +424,7 @@ def _orden_cancelada(monkeypatch, patches):
         return [{"id": "o4"}] if params.get("estado") == "eq.cancelada" else []
 
     monkeypatch.setenv("MERCADOPAGO_ACCESS_TOKEN", "TEST-token")
+    monkeypatch.setenv("PAGOS_MP_HABILITADOS", "1")
     monkeypatch.setenv("BACKEND_URL", "https://api.example.test")
     monkeypatch.setattr(checkout_api, "_sb_get", fake_get)
     monkeypatch.setattr(checkout_api, "_sb_patch", fake_patch)
@@ -467,6 +470,46 @@ def test_reintento_concurrente_no_reserva_dos_veces(monkeypatch):
 def test_checkout_rechaza_email_invalido():
     r = cliente.post("/api/checkout/crear", json={**PAYLOAD, "email": "no-es-un-email"})
     assert r.status_code == 422
+
+
+def test_checkout_crear_desactivado_no_genera_compra(monkeypatch):
+    """Switch operativo: con PAGOS_MP_HABILITADOS=0 el checkout no arma
+    preferencias de Mercado Pago (no se compra online)."""
+    monkeypatch.delenv("PAGOS_MP_HABILITADOS", raising=False)
+    monkeypatch.setenv("MERCADOPAGO_ACCESS_TOKEN", "TEST-token")
+    monkeypatch.setattr(checkout_api, "_sb_get", lambda t, p: [{
+        "id": PRODUCTO, "nombre": "GPU", "precio": 100000, "precio_con_descuento": None,
+        "stock": 5, "activo": True, "deleted_at": None,
+    }])
+    monkeypatch.setattr(checkout_api, "_sb_post", lambda *a, **k: [{"id": "orden-1"}])
+    monkeypatch.setattr(checkout_api, "_sb_patch", lambda *a, **k: [])
+    monkeypatch.setattr(checkout_api, "_reservar", lambda *a, **k: None)
+    monkeypatch.setattr(checkout_api, "_liberar", lambda *a, **k: None)
+
+    r = cliente.post("/api/checkout/crear", json={**PAYLOAD})
+    assert r.status_code == 503
+    assert r.json()["detail"] == "Pagos online desactivados."
+
+
+def test_reintento_desactivado_no_regenera_link(monkeypatch):
+    """Switch operativo: con PAGOS_MP_HABILITADOS=0 no se regenera el link
+    de compra de Mercado Pago para una orden existente."""
+    monkeypatch.delenv("PAGOS_MP_HABILITADOS", raising=False)
+    monkeypatch.setenv("MERCADOPAGO_ACCESS_TOKEN", "TEST-token")
+    monkeypatch.setattr(checkout_api, "_orden_visible",
+                        lambda orden_id, request, token="": {"id": orden_id, "estado": "pendiente"})
+    monkeypatch.setattr(checkout_api, "_sb_get", lambda t, p: [{
+        "id": "o4", "estado": "pendiente", "total_centavos": 10_000,
+        "costo_envio_centavos": 0,
+        "orden_items": [{"producto_id": PRODUCTO, "cantidad": 2, "precio": 5000}],
+    }] if t == "ordenes" else [{
+        "id": PRODUCTO, "nombre": "GPU", "stock": 9, "activo": True, "deleted_at": None,
+    }])
+    monkeypatch.setattr(checkout_api, "_sb_patch", lambda *a, **k: [])
+
+    r = cliente.post("/api/checkout/o4/reintentar?token=tok-o4")
+    assert r.status_code == 503
+    assert r.json()["detail"] == "Pagos online desactivados."
 
 
 def test_imagenes_admin_solo_https_o_internas():
