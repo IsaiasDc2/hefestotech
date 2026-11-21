@@ -21,6 +21,7 @@ const ERRORES_EN = {
   // Backend: pagos
   "Pagos no configurados.": "Payments aren't configured.",
   "Pagos no configurados (BACKEND_URL).": "Payments aren't configured.",
+  "Pagos online desactivados.": "Online payments are disabled right now.",
   "Esa compra ya fue procesada. Revisá tus pedidos.":
     "That purchase was already processed. Check your orders.",
   "No se pudo generar el link de pago. Intentá de nuevo más tarde.":

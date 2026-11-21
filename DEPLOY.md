@@ -82,6 +82,7 @@ Verificación: abrir la URL. Tiene que verse la home con productos y la etiqueta
 | `SUPABASE_SERVICE_ROLE_KEY` | service_role key | Sí |
 | `MERCADOPAGO_ACCESS_TOKEN` | Access token (`TEST-...` para pruebas) | Para cobrar |
 | `MP_WEBHOOK_SECRET` | Clave secreta del webhook (paso 4.4) | Para cobrar |
+| `PAGOS_MP_HABILITADOS` | Switch operativo de pagos online: `0` (default) desactiva el checkout / generación de preferencias; con `1` habilita la compra vía Mercado Pago | No (default `0` = desactivado) |
 | `BACKEND_URL` | URL pública de este servicio, sin barra final (ej. `https://hefestotech-api.onrender.com`) | Sí |
 | `FRONTEND_URL` | URL del frontend, sin barra final (ya viene `https://hefestotech.vercel.app`) | Sí |
 | `CORS_EXTRA_ORIGINS` | Otros orígenes del front separados por coma (ej. GitHub Pages) | Si hay más de uno |
