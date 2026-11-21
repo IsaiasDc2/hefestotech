@@ -249,6 +249,43 @@
   line-height: 1.5;
 }
 
+.checkout-consent {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  border-top: 1px solid var(--border-suave);
+  padding-top: 0.9rem;
+}
+
+.checkout-consent-fila {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.checkout-consent input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  flex: none;
+  accent-color: var(--accent);
+}
+
+.checkout-consent label {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.checkout-consent-docs {
+  margin: 0;
+}
+
+.checkout-consent-docs a {
+  color: var(--accent-texto);
+  text-decoration: underline;
+}
+
 .pago-tarjeta {
   margin-top: 1rem;
 }

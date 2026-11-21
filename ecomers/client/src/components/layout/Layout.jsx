@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { Outlet } from "react-router";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
+import CookieBanner from "./CookieBanner";
 import Asistente from "./Asistente";
 import Marca from "../brand/Marca";
 import CarritoLateral from "../../pages/Carrito/CarritoLateral";
@@ -30,6 +31,7 @@ function Layout({
       <a className="skip-link" href="#contenido">
         {t(idioma, "lay.saltar")}
       </a>
+      <CookieBanner />
       <Navbar
         cantidadCarrito={cantidadCarrito}
         abrirCarrito={abrirCarrito}

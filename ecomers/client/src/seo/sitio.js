@@ -30,6 +30,10 @@ export const TITULOS = {
   "/pago-pendiente": "Pago pendiente | HefestoTech",
   "/pago-fallido": "Pago rechazado | HefestoTech",
   "/pedido": "Tu compra | HefestoTech",
+  "/terminos": "Términos y condiciones | HefestoTech",
+  "/privacidad": "Política de privacidad | HefestoTech",
+  "/cookies": "Política de cookies | HefestoTech",
+  "/arrepentimiento": "Arrepentimiento | HefestoTech",
 };
 
 export const TITULO_NO_ENCONTRADO = "Nada por acá | HefestoTech";
@@ -50,6 +54,10 @@ export const TITULOS_EN = {
   "/pago-pendiente": "Payment pending | HefestoTech",
   "/pago-fallido": "Payment declined | HefestoTech",
   "/pedido": "Your order | HefestoTech",
+  "/terminos": "Terms and conditions | HefestoTech",
+  "/privacidad": "Privacy policy | HefestoTech",
+  "/cookies": "Cookie policy | HefestoTech",
+  "/arrepentimiento": "Withdrawal | HefestoTech",
 };
 
 export const TITULO_NO_ENCONTRADO_EN = "Nothing here | HefestoTech";

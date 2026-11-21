@@ -1,0 +1,59 @@
+/* Banner de consentimiento de cookies (Carbón) */
+.cookie-banner {
+  width: min(880px, 100%);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.cookie-banner-fila {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px 24px;
+}
+
+.cookie-banner-texto h2 {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-humo);
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin-bottom: var(--space-1);
+}
+
+.cookie-banner-texto p {
+  margin: 0;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+.cookie-banner-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.cookie-banner-acciones button {
+  min-height: 44px;
+}
+
+.cookie-banner-configurar {
+  margin-top: var(--space-2);
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.cookie-banner-configurar:hover {
+  color: var(--text);
+}

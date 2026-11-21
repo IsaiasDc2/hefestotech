@@ -78,6 +78,7 @@ function Checkout({ carrito = [], vaciarCarrito }) {
   const [cupon, setCupon] = useState("");
   const [enviando, setEnviando] = useState(false);
   const [pasoPago, setPasoPago] = useState("");
+  const [acepto, setAcepto] = useState(false);
   const [error, setError] = useState("");
   const [consulta, setConsulta] = useState({ id: "", orden: null, error: "", restaurado: false });
   const [cuotas, setCuotas] = useState([]);
@@ -170,6 +171,12 @@ function Checkout({ carrito = [], vaciarCarrito }) {
     e.preventDefault();
     setError("");
     if (carrito.length === 0 || enviando || enviandoRef.current) return;
+    if (!acepto) {
+      // Consentimiento informado (Ley 25.326 / Ley 24.240): T&C y privacidad
+      // aceptados explícitamente antes de crear la orden en el servidor.
+      setError(t(idioma, "ck.error"));
+      return;
+    }
     enviandoRef.current = true;
     setEnviando(true);
     try {
@@ -395,6 +402,22 @@ function Checkout({ carrito = [], vaciarCarrito }) {
             </div>
           )}
           <p className="texto-mutado checkout-nota">{t(idioma, "chk.nota")}</p>
+          <div className="checkout-consent">
+            <div className="checkout-consent-fila">
+              <input
+                id="checkout-consent"
+                type="checkbox"
+                checked={acepto}
+                onChange={(e) => setAcepto(e.target.checked)}
+              />
+              <label htmlFor="checkout-consent">{t(idioma, "ck.consentimiento")}</label>
+            </div>
+            <p className="texto-mutado checkout-consent-docs">
+              <Link to="/terminos" className="enlace-legales">{t(idioma, "ft.tos")}</Link>
+              {" · "}
+              <Link to="/privacidad" className="enlace-legales">{t(idioma, "ft.privacidad")}</Link>
+            </p>
+          </div>
           {error && <p className="badge badge-peligro checkout-error" role="alert">{error}</p>}
           {enviando && pasoPago && <p className="badge badge-info" role="status">{pasoPago}</p>}
           <button type="submit" className="btn-primary" disabled={enviando}>

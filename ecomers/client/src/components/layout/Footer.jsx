@@ -24,16 +24,23 @@ const ANIO = new Date().getFullYear();
 function Newsletter({ idioma }) {
   const [email, setEmail] = useState("");
   const [estado, setEstado] = useState("inicial");
+  const [consentido, setConsentido] = useState(false);
+  const [errorConsent, setErrorConsent] = useState(false);
 
   const suscribir = async (e) => {
     e.preventDefault();
-    if (!(email.trim().length > 3 && email.includes("@")) || estado === "enviando") return;
+    const emailValido = email.trim().length > 3 && email.includes("@");
+    if (estado === "enviando" || !emailValido || !consentido) {
+      setErrorConsent(true);
+      return;
+    }
+    setErrorConsent(false);
     setEstado("enviando");
     try {
       const respuesta = await fetch(`${API_BASE}/api/newsletter`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: email.trim() }),
+        body: JSON.stringify({ email: email.trim(), consentimiento: true }),
       });
       if (!respuesta.ok) throw new Error();
       setEstado("ok");
@@ -66,15 +73,30 @@ function Newsletter({ idioma }) {
             placeholder={t(idioma, "ft.newsPh")}
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            aria-invalid={estado === "error" || undefined}
-            aria-describedby={estado === "error" ? "newsletter-error" : undefined}
+            aria-invalid={estado === "error" || errorConsent ? "true" : undefined}
+            aria-describedby={estado === "error" || errorConsent ? "newsletter-error" : undefined}
           />
+          <div className="ft-news-consent">
+            <input
+              id="newsletter-consent"
+              type="checkbox"
+              checked={consentido}
+              onChange={(e) => {
+                setConsentido(e.target.checked);
+                setErrorConsent(false);
+              }}
+            />
+            <label htmlFor="newsletter-consent">{t(idioma, "ft.newsConsent")}</label>
+            <Link to="/privacidad" className="ft-news-consent-link">
+              {t(idioma, "ft.privacidad")}
+            </Link>
+          </div>
           <button type="submit" disabled={estado === "enviando"}>
             {t(idioma, "ft.suscribir")} <FaArrowRight aria-hidden="true" />
           </button>
-          {estado === "error" && (
+          {(estado === "error" || errorConsent) && (
             <p id="newsletter-error" className="ft-news-error" role="alert">
-              {t(idioma, "ft.newsError")}
+              {errorConsent ? t(idioma, "ck.newsError") : t(idioma, "ft.newsError")}
             </p>
           )}
         </form>
@@ -165,6 +187,10 @@ function Footer() {
           <div className="ft-base-links">
             <Link to="/acerca">{t(idioma, "ft.nosotros")}</Link>
             <Link to="/contactanos">{t(idioma, "ft.contactanos")}</Link>
+            <Link to="/terminos">{t(idioma, "ft.tos")}</Link>
+            <Link to="/privacidad">{t(idioma, "ft.privacidad")}</Link>
+            <Link to="/cookies">{t(idioma, "ft.cookies")}</Link>
+            <Link to="/arrepentimiento">{t(idioma, "ft.arrepentir")}</Link>
             <span className="ft-idiomas" role="group" aria-label={t(idioma, "topbar.idioma")}>
               {IDIOMAS.map((op) => (
                 <button

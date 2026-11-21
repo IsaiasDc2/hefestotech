@@ -90,6 +90,36 @@
   color: var(--danger);
 }
 
+.ft-news-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  flex-basis: 100%;
+}
+
+.ft-news-consent input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 3px;
+  flex: none;
+  accent-color: var(--accent);
+}
+
+.ft-news-consent label {
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.ft-news-consent-link {
+  flex-basis: 100%;
+  color: var(--text-muted);
+}
+
+.ft-news-consent-link a {
+  color: var(--text-muted);
+  text-decoration: underline;
+}
+
 .ft-news-ok {
   display: inline-flex;
   align-items: center;

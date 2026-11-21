@@ -19,6 +19,10 @@ const ReclamoPublico = lazy(() => import("./pages/Admin/ReclamoPublico"));
 const Acerca = lazy(() => import("./pages/About/Acerca"));
 const Contactanos = lazy(() => import("./pages/Contact/Contacto"));
 const Armador = lazy(() => import("./armador/Armador"));
+const Terminos = lazy(() => import("./pages/Legal/Terminos"));
+const Privacidad = lazy(() => import("./pages/Legal/Privacidad"));
+const Cookies = lazy(() => import("./pages/Legal/Cookies"));
+const Arrepentimiento = lazy(() => import("./pages/Legal/Arrepentimiento"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 // Guard de /cuenta: espera a que el store resuelva la sesión. Los invitados
@@ -172,6 +176,10 @@ export default function App() {
         <Route path="acerca" element={<Acerca />} />
         <Route path="contactanos" element={<Contactanos />} />
         <Route path="armar" element={<Armador />} />
+        <Route path="/terminos" element={<Terminos />} />
+        <Route path="/privacidad" element={<Privacidad />} />
+        <Route path="/cookies" element={<Cookies />} />
+        <Route path="/arrepentimiento" element={<Arrepentimiento />} />
         {/* Rutas viejas del armador v1 (ya reemplazado por /armar). */}
         <Route path="armar-pc" element={<Navigate to="/armar" replace />} />
         <Route path="arma-tu-pc" element={<Navigate to="/armar" replace />} />
