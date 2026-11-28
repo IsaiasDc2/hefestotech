@@ -1,0 +1,9 @@
+[package]
+name = "optimizador-imagenes"
+version = "0.1.0"
+edition = "2021"
+description = "Optimizador por lotes de imágenes de producto para HefestoTech"
+publish = false
+
+[dependencies]
+image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
