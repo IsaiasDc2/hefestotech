@@ -11,6 +11,7 @@ import {
   FaScrewdriverWrench,
   FaSun,
   FaBolt,
+  FaCube,
 } from "react-icons/fa6";
 import Marca from "../brand/Marca";
 import { FILA_CATEGORIAS, IDIOMAS, esClaveActiva } from "./navLinks";
@@ -119,6 +120,16 @@ function Navbar({ cantidadCarrito, abrirCarrito }) {
           </form>
 
           <nav className="hd-acciones" aria-label={t(idioma, "nav.cuentaYCarrito")}>
+            <Link
+              to="/3d"
+              className={`hd-3d${location.pathname === "/3d" ? " activo" : ""}`}
+              aria-label={t(idioma, "nav.tresDAria")}
+              title={t(idioma, "nav.tresDAria")}
+              aria-current={location.pathname === "/3d" ? "page" : undefined}
+            >
+              <FaCube aria-hidden="true" />
+              <span>3D</span>
+            </Link>
             <span className="hd-idiomas" role="group" aria-label={t(idioma, "topbar.idioma")}>
               {IDIOMAS.map((op) => (
                 <button

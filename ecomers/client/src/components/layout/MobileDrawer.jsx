@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router";
 import {
   FaCheck,
+  FaCube,
   FaGlobe,
   FaMoon,
   FaScrewdriverWrench,
@@ -96,6 +97,13 @@ function MobileDrawer({ abierto, alCerrar }) {
             <Link to="/cuenta" className="drawer-link" onClick={alCerrar}>
               <FaUser aria-hidden="true" />
               <span>{t(idioma, "nav.sesion")}</span>
+            </Link>
+          </div>
+
+          <div className="drawer-grupo">
+            <Link to="/3d" className="drawer-link" onClick={alCerrar}>
+              <FaCube aria-hidden="true" />
+              <span>{t(idioma, "nav.tresD")}</span>
             </Link>
           </div>
 

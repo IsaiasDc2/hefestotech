@@ -249,6 +249,39 @@
   display: none;
 }
 
+/* Acceso global al showroom 3D (está en todas las páginas). */
+.hd-3d {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-height: 44px;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radio-full);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: var(--weight-bold);
+  text-decoration: none;
+  transition: border-color var(--dur-2) var(--ease), color var(--dur-2) var(--ease);
+}
+
+.hd-3d svg {
+  color: var(--accent);
+  font-size: 1rem;
+}
+
+.hd-3d span {
+  display: none;
+}
+
+.hd-3d.activo {
+  border-color: var(--accent);
+  color: var(--accent-texto);
+}
+
 .hd-solo-escritorio {
   display: none;
 }
@@ -395,6 +428,10 @@
   .hd-panel:hover {
     color: var(--text);
     border-color: var(--border-strong);
+  }
+
+  .hd-3d span {
+    display: inline;
   }
 
 }

@@ -23,6 +23,7 @@ const Terminos = lazy(() => import("./pages/Legal/Terminos"));
 const Privacidad = lazy(() => import("./pages/Legal/Privacidad"));
 const Cookies = lazy(() => import("./pages/Legal/Cookies"));
 const Arrepentimiento = lazy(() => import("./pages/Legal/Arrepentimiento"));
+const Showroom3D = lazy(() => import("./pages/Showroom3D/Showroom3D"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 // Guard de /cuenta: espera a que el store resuelva la sesión. Los invitados
@@ -176,6 +177,7 @@ export default function App() {
         <Route path="acerca" element={<Acerca />} />
         <Route path="contactanos" element={<Contactanos />} />
         <Route path="armar" element={<Armador />} />
+        <Route path="3d" element={<Showroom3D />} />
         <Route path="/terminos" element={<Terminos />} />
         <Route path="/privacidad" element={<Privacidad />} />
         <Route path="/cookies" element={<Cookies />} />

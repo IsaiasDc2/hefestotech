@@ -21,6 +21,7 @@ export const TITULOS = {
   "/acerca": "Acerca de HefestoTech",
   "/contactanos": "Contactanos | HefestoTech",
   "/armar": "Armá tu PC | HefestoTech",
+  "/3d": "Tienda en 3D | HefestoTech",
   "/carrito": "Carrito | HefestoTech",
   "/checkout": "Finalizar compra | HefestoTech",
   "/cuenta": "Mi cuenta | HefestoTech",
@@ -46,6 +47,7 @@ export const TITULOS_EN = {
   "/acerca": "About HefestoTech",
   "/contactanos": "Contact us | HefestoTech",
   "/armar": "Build your PC | HefestoTech",
+  "/3d": "3D store | HefestoTech",
   "/carrito": "Cart | HefestoTech",
   "/checkout": "Checkout | HefestoTech",
   "/cuenta": "My account | HefestoTech",
@@ -86,6 +88,7 @@ export const DESCRIPCIONES = {
   "/acerca": "Conocé HefestoTech, la tienda argentina de hardware, PCs armadas y componentes.",
   "/contactanos": "Escribinos a HefestoTech por consultas sobre productos y pedidos.",
   "/armar": "Armá tu PC paso a paso con el configurador de HefestoTech.",
+  "/3d": "Recorré en 3D los productos de HefestoTech: categorías y fichas reales de hardware en un showroom interactivo.",
 };
 
 // Páginas de uso personal o transaccional: no deben aparecer en buscadores.
@@ -106,7 +109,7 @@ export const RUTAS_PRIVADAS = [
 export const esRutaPrivada = (pathname) =>
   RUTAS_PRIVADAS.some((r) => pathname === r || pathname.startsWith(`${r}/`));
 
-export const RUTAS_INDEXABLES = ["/", "/productos", "/armar", "/acerca", "/contactanos"];
+export const RUTAS_INDEXABLES = ["/", "/productos", "/armar", "/3d", "/acerca", "/contactanos"];
 
 export function descripcionPara(pathname) {
   return DESCRIPCIONES[pathname] ?? DESCRIPCION_SITIO;
